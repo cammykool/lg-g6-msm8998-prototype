@@ -1,0 +1,43 @@
+on boot
+    # coredump max size sets 8GB if 4KB block
+    setrlimit 4 1073741824 1073741824
+
+on post-fs-data
+    #mkdir to fix native bug
+    mkdir /data/system 0775 system system
+    mkdir /data/system/dropbox 0700 system system
+    mkdir /data/tombstones 755 system system
+    mkdir /data/system/ckerror 755 shell shell
+
+# setup core dump's pattern and enable
+on property:persist.sys.coredump=1
+    exec u:r:coredump:s0 -- /sbin/coredump.sh --setup
+
+# disable core dump
+on property:persist.sys.coredump=0
+    write /proc/sys/kernel/core_pattern core
+
+# Run CKErrorReporter at boot complete
+on property:sys.boot_completed=1
+    start ckerrorreporter
+
+# ckerrorreporter service
+service ckerrorreporter /system/bin/app_process \
+			/system/bin \
+			--application \
+			--nice-name=ckerror_reporter \
+			com.lge.ckerrorreporter.CKErrorReporter
+    class main
+    user system
+    group system
+    disabled
+    setenv CLASSPATH /system/framework/com.lge.ckerrorreporter.jar
+    seclabel u:r:ckerror_reporter:s0
+
+# dumpreporter will be created file with date, screenshot.
+service dumpreporter /system/bin/dumpstate -d -p -M \
+                     -o /data/system/ckerror/dumpreports
+    class main
+    disabled
+    oneshot
+    ioprio rt 0

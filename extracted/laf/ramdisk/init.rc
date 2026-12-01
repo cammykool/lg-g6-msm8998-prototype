@@ -1,0 +1,177 @@
+#8998
+#import /init.recovery.${ro.hardware}.rc
+import /init.laf.usb.configfs.rc
+import /init.laf.wifi.rc
+import /init.laf.etc.rc
+
+on early-init
+# set SEAndroid to Permissive mode
+    #setenforce 0
+
+# Apply strict SELinux checking of PROT_EXEC on mmap/mprotect calls.
+#    write /sys/fs/selinux/checkreqprot 0
+
+# Set the security context for the init process.
+# This should occur before anything else (e.g. ueventd) is started.
+    setcon u:r:init:s0
+
+    start ueventd
+    mount debugfs debugfs /sys/kernel/debug
+
+on init
+    export PATH /sbin:/vendor/bin:/system/sbin:/system/bin:/system/xbin
+    export ANDROID_ROOT /system
+    export ANDROID_DATA /data
+    export EXTERNAL_STORAGE /sdcard
+
+    symlink /system/etc /etc
+    symlink /system/vendor/lib /vendor/lib
+    symlink /system/vendor/lib64 /vendor/lib64
+
+    mkdir /sdcard
+    mkdir /system
+    mkdir /data
+    mkdir /cache
+    mkdir /persist
+    mkdir /persist-lg
+	mkdir /cust 0771 system system
+    mount /tmp /tmp tmpfs
+
+    # Support Sd card
+    mkdir /storage 0050 root sdcard_r
+    mkdir /storage/external_SD
+
+    chown root shell /tmp
+    chmod 0775 /tmp
+
+    write /proc/sys/kernel/panic_on_oops 1
+
+    # Enable Power modes and set the CPU Freq Sampling rates
+    write /sys/module/rpm_resources/enable_low_power/L2_cache 1
+
+#    mount ext4 /dev/block/platform/msm_sdcc.1/by-name/cache /cache nosuid nodev barrier=1 # add cache mount for indirect download
+#    mount ext4 /dev/block/platform/msm_sdcc.1/by-name/persist /persist ro nosuid nodev barrier=1
+
+#    chmod 0700 lge_fota_launcher
+#    chmod 0700 lge_gota_launcher
+
+    setprop sys.usb.controller "a800000.dwc3"
+
+on fs
+    exec u:r:setup_fs:s0 -- /sbin/setup_fs_static /dev/block/bootdevice/by-name/userdata no_reboot
+    mount_all ./fstab.laf
+    setprop ro.crypto.fuse_sdcard true
+
+    wait /dev/block/bootdevice/by-name/drm
+    exec /system/bin/e2fsck -y /dev/block/bootdevice/by-name/drm
+    mount ext4 /dev/block/bootdevice/by-name/drm /persist-lg nosuid nodev barrier=1 noatime noauto_da_alloc errors=continue
+
+on boot
+    ifup lo
+    hostname localhost
+    domainname localdomain
+
+    class_start default
+    start qcom-post-boot
+# Load properties from /system/ + /factory after fs mount.
+on load_system_props_action
+    load_system_props
+
+on load_persist_props_action
+    load_persist_props
+    start logd
+    start logd-reinit
+
+# Indicate to fw loaders that the relevant mounts are up.
+on firmware_mounts_complete
+    rm /dev/.booting
+
+# Mount filesystems and start core system services.
+on late-init
+    trigger early-fs
+    trigger fs
+    trigger post-fs
+
+    # Load properties from /system/ + /factory after fs mount. Place
+    # this in another action so that the load will be scheduled after the prior
+    # issued fs triggers have completed.
+    trigger load_system_props_action
+
+    # Now we can mount /data. File encryption requires keymaster to decrypt
+    # /data, which in turn can only be loaded when system properties are present
+    trigger post-fs-data
+    trigger load_persist_props_action
+
+    # Remove a file to wake up anything waiting for firmware.
+    trigger firmware_mounts_complete
+
+    trigger early-boot
+    trigger boot
+service ueventd /sbin/ueventd
+    critical
+    seclabel u:r:ueventd:s0
+
+
+service console /system/bin/sh
+    console
+    disabled
+    user root
+    group log
+    seclabel u:r:console:s0
+
+service usbd /sbin/usbd
+    user root
+    seclabel u:r:usbd:s0
+
+service lafd /sbin/lafd
+    user root
+    seclabel u:r:vold:s0
+
+service mtpd /system/bin/mtpd
+    class main
+    socket mtpd stream 600 system system
+    user vpn
+    group vpn net_admin inet net_raw
+    disabled
+    oneshot
+
+service qcom-post-boot /system/bin/sh /init.qcom.post_boot.sh
+    class main
+    user root
+    disabled
+    oneshot
+
+service latd /system/bin/latd
+    disabled
+    seclabel u:r:recovery:s0
+
+service mausb_bind /sbin/mausb bind --busid=1-1
+    disabled
+    oneshot
+    seclabel u:r:recovery:s0
+
+service mausb_unbind /sbin/mausb unbind --busid=1-1
+    disabled
+    oneshot
+    seclabel u:r:recovery:s0
+
+service mausbd /sbin/mausbd -D
+    disabled
+    oneshot
+    seclabel u:r:recovery:s0
+
+service upnp-server /sbin/upnp-server
+    disabled
+    oneshot
+    seclabel u:r:recovery:s0
+
+# Always start adbd on userdebug and eng builds
+on property:ro.debuggable=1
+    start console
+    start adbd
+
+# start parse init.mid.rc
+on property:ro.laf.mid=1
+##    stop lafd
+	stop usbd
+    laf_mid_init

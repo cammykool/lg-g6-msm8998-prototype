@@ -1,0 +1,42 @@
+######## init.mid.service.rc ########
+
+on boot
+    start midd
+
+# LGE service
+service mtsd /system/bin/mtsd
+    class late_start
+    oneshot
+    socket mtsd.port stream 660 system system
+
+on property:sys.mts.forcemts=1
+    start mtsd
+
+on property:sys.mts.forcemts=0
+    stop mtsd
+
+on property:ro.boot.laf=MID && property:ro.minios.bootstart=1
+    class_start mid_service
+
+# MiniOS service
+service midd /sbin/midd
+    class mid_service
+    user root
+    group root
+    seclabel u:r:recovery:s0
+
+service lafmid_svc /sbin/lafmid_cmd_service
+    class mid_service
+    user root
+    group root
+    seclabel u:r:recovery:s0
+
+service minios_ril /sbin/minios_ril
+    class mid_service
+    user root
+    group radio root
+    seclabel u:r:recovery:s0
+
+# FACTORY FRP CHECK
+property:sys.bluefactorymode=*
+    factory_frp_check

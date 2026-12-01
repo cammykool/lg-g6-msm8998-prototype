@@ -1,0 +1,96 @@
+#8998
+# init.laf.spr.usb.rc
+
+# it can run as user cable
+on property:ro.boot.laf=USER
+	wait /sys/class/android_usb/android0/enable
+	write /sys/class/android_usb/android0/enable 0
+	write /sys/class/android_usb/android0/idVendor 1004
+	write /sys/class/android_usb/android0/idProduct 61F1
+	write /sys/class/android_usb/android0/bDeviceClass 239
+	write /sys/class/android_usb/android0/bDeviceSubClass 2
+	write /sys/class/android_usb/android0/bDeviceProtocol 1
+	write /sys/class/android_usb/android0/f_acm/acm_transports tty
+	write /sys/class/android_usb/android0/f_diag/clients diag
+	write /sys/class/android_usb/android0/functions acm,laf
+	write /sys/class/android_usb/android0/enable 1
+
+# it can run as user cable for PID of verizon
+on property:ro.boot.laf=VUSER
+	wait /sys/class/android_usb/android0/enable
+	write /sys/class/android_usb/android0/enable 0
+	write /sys/class/android_usb/android0/idVendor 1004
+	write /sys/class/android_usb/android0/idProduct 6246
+	write /sys/class/android_usb/android0/bDeviceClass 239
+	write /sys/class/android_usb/android0/bDeviceSubClass 2
+	write /sys/class/android_usb/android0/bDeviceProtocol 1
+	write /sys/class/android_usb/android0/f_acm/acm_transports tty
+	write /sys/class/android_usb/android0/f_diag/clients diag
+	write /sys/class/android_usb/android0/functions acm,laf,ecm
+	write /sys/class/android_usb/android0/enable 1
+
+on property:ro.boot.laf=SUSER
+	wait /sys/class/android_usb/android0/enable
+	write /sys/class/android_usb/android0/enable 0
+	write /sys/class/android_usb/android0/idVendor 1004
+	write /sys/class/android_usb/android0/idProduct 633A
+	write /sys/class/android_usb/android0/bDeviceClass 239
+	write /sys/class/android_usb/android0/bDeviceSubClass 2
+	write /sys/class/android_usb/android0/bDeviceProtocol 1
+	write /sys/class/android_usb/android0/f_acm/acm_transports tty
+	write /sys/class/android_usb/android0/f_diag/clients diag
+	write /sys/class/android_usb/android0/functions acm,laf
+	write /sys/class/android_usb/android0/enable 1
+
+# it can run as factory cable(910K USB cable)
+on property:ro.boot.laf=910K
+	wait /sys/class/android_usb/android0/enable
+	write /sys/class/android_usb/android0/enable 0
+	write /sys/class/android_usb/android0/idVendor 1004
+	write /sys/class/android_usb/android0/idProduct 6000
+	write /sys/class/android_usb/android0/bDeviceClass 2
+	write /sys/class/android_usb/android0/bDeviceSubClass 0
+	write /sys/class/android_usb/android0/bDeviceProtocol 0
+	write /sys/class/android_usb/android0/f_acm/acm_transports tty
+	write /sys/class/android_usb/android0/f_diag/clients diag
+	write /sys/class/android_usb/android0/functions acm,laf
+	write /sys/class/android_usb/android0/enable 1
+
+# it can run as factory cable(56K USB cable)
+on property:ro.boot.laf=56K
+	wait /sys/class/android_usb/android0/enable
+	write /sys/class/android_usb/android0/enable 0
+	write /sys/class/android_usb/android0/idVendor 1004
+	write /sys/class/android_usb/android0/idProduct 6000
+	write /sys/class/android_usb/android0/bDeviceClass 2
+	write /sys/class/android_usb/android0/bDeviceSubClass 0
+	write /sys/class/android_usb/android0/bDeviceProtocol 0
+	write /sys/class/android_usb/android0/f_acm/acm_transports tty
+	write /sys/class/android_usb/android0/f_diag/clients diag
+	write /sys/class/android_usb/android0/functions acm,laf
+	write /sys/class/android_usb/android0/enable 1
+
+# it can run as factory cable(130K USB cable)
+on property:ro.boot.laf=130K
+	wait /sys/class/android_usb/android0/enable
+	write /sys/class/android_usb/android0/enable 0
+	write /sys/class/android_usb/android0/idVendor 1004
+	write /sys/class/android_usb/android0/idProduct 6000
+	write /sys/class/android_usb/android0/bDeviceClass 2
+	write /sys/class/android_usb/android0/bDeviceSubClass 0
+	write /sys/class/android_usb/android0/bDeviceProtocol 0
+	write /sys/class/android_usb/android0/f_acm/acm_transports tty
+	write /sys/class/android_usb/android0/f_diag/clients diag
+	write /sys/class/android_usb/android0/functions acm,laf
+	write /sys/class/android_usb/android0/enable 1
+
+# it can run as user cable for QCT PID
+on property:ro.boot.laf=QCOM
+	wait /sys/class/android_usb/android0/enable
+	write /sys/class/android_usb/android0/enable 0
+	write /sys/class/android_usb/android0/idVendor 05C6
+    write /sys/class/android_usb/android0/idProduct 903A
+	write /sys/class/android_usb/android0/f_acm/acm_transports tty
+	write /sys/class/android_usb/android0/f_diag/clients diag
+    write /sys/class/android_usb/android0/functions mtp,laf
+	write /sys/class/android_usb/android0/enable 1

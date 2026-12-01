@@ -69,6 +69,10 @@ LGATCMDService, LGSystemUI_Debug, LGDMSClient.
 
 (The full list is in `packages.txt`.)
 
+## Leftover hints of earlier hardware
+
+The kernel ships four device trees: this board's (`board-id 0x408`, v2 silicon), another v2 board (`0x308`), and two for **v1 MSM8998 silicon** (`0x308`, `0xb08`). So earlier `lucy` bring-up boards probably existed. Details are in [`extracted/`](extracted/).
+
 ## Firmware dump
 
 37 partitions were read off the device with `dd` over `adb exec-out` (read-only; nothing written to the phone).
@@ -92,6 +96,7 @@ The images are **not** in this repo (proprietary LG/Qualcomm code). Availability
 | `logs/` | `getprop`, `/proc/cpuinfo`, `/proc/meminfo`, `dmesg`, partition table and mounts, `pm list packages -f`, device tree / `soc0` info, kernel version. All redacted |
 | `partition_hashes.sha1` | SHA-1 of each dumped image |
 | `scripts/dump_partitions.sh` | The read-only dumper (needs `adb root`) |
+| `extracted/` | Boot image offsets, decompiled device trees, kernel config, ramdisk init/fstab files and the `/system` file list. See [`extracted/README.md`](extracted/README.md) |
 | `scripts/sanitize.sh` | Redacts serials, MACs, IMEI-like numbers and the build username from raw logs |
 
 Redaction placeholders: `<SERIAL-REDACTED>`, `<SOC-SERIAL-REDACTED>`, `<MAC-REDACTED>`, `<BUILD-USER>`, `<ANDROID-ID-REDACTED>`, `<REDACTED>`.

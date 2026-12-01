@@ -1,0 +1,16 @@
+on post-fs-data
+    mkdir /data/system/hdump 0755 system system
+
+service hdump /system/bin/hdump
+    class main
+    user system
+    group system
+    disabled
+    oneshot
+
+on property:hdump.cmd=2
+    start hdump
+
+on property:hdump.cmd=1
+    start hdump
+
