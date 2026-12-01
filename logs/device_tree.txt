@@ -1,0 +1,72 @@
+== /proc/device-tree/model ==
+Qualcomm Technologies, Inc. MSM8998 v2 MTP
+
+== /proc/device-tree/compatible ==
+qcom,msm8998-mtp
+qcom,msm8998
+qcom,mtp
+
+== qcom,msm-id / board-id ==
+/proc/device-tree/qcom,msm-id
+<IMEI-REDACTED>
+/proc/device-tree/qcom,board-id
+<IMEI-REDACTED>
+/proc/device-tree/qcom,pmic-id
+od: /proc/device-tree/qcom,pmic-id: No such file or directory
+
+== soc sysfs ==
+accessory_chip: 0
+build_id: 
+family: Snapdragon
+foundry_id: 3
+hw_platform: MTP
+image_crm_version: REL
+image_variant: lucy_lgu_kr-userdeb
+image_version: 10:NMF26O:1701309194b95
+images: 0:
+	CRM:		00:BOOT.XF.1.2-00308
+	Variant:	Msm8998LA
+	Version:	:LGEARND7B4
+1:
+	CRM:		01:TZ.BF.4.0.6-00036
+	Variant:	 
+	Version:	:CRM
+3:
+	CRM:		03:RPM.BF.1.7-00112
+	Variant:	AAAAANAZR
+	Version:	:LGEARND7B4
+10:
+	CRM:		10:NMF26O:1701309194b95
+
+	Variant:	lucy_lgu_kr-userdeb
+	Version:	REL
+
+11:
+	CRM:		11:MPSS.AT.2.0-01136.1-8998_GEN_PACK-1
+	Variant:	8998.gen.prodQ
+	Version:	:LGEARND7B4
+12:
+	CRM:		12:ADSP.HT.3.0-00264-CB8998-1
+	Variant:	AAAAAAAAQ
+	Version:	:LGEARND7B4
+15:
+	CRM:		15:SLPI.HB.2.0-00132-M8998AZL-1
+	Variant:	AAAAAAAAQ
+	Version:	:LGEARND7B4
+machine: MSM8998
+platform_subtype: Unknown
+platform_subtype_id: 0
+platform_version: 4
+pmic_die_revision: 131072
+pmic_model: 65556
+raw_id: 94
+raw_version: 2
+revision: 2.1
+select_image: 10
+serial_number: <SOC-SERIAL-REDACTED>
+soc_id: 292
+uevent: 
+vendor: Qualcomm
+
+== lge rev / board in cmdline ==
+/system/bin/sh: cat: /proc/cmdline: Permission denied

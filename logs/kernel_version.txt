@@ -1,0 +1,1 @@
+Linux version 4.4.16+ (lgmobile@LGEARND7B4) (gcc version 4.9 20150123 (prerelease) (GCC) ) #1 SMP PREEMPT Fri Jan 13 09:39:24 KST 2017
