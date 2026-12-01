@@ -87,7 +87,7 @@ Notes:
 - `xbl` and `xbl2` hash the same; `apdp`, `msadp`, `dip`, `cdt` and `fota` are blank.
 - Device-unique partitions (`persist`, `modemst1/2`, `fsg`, `ftm`, `factory`, ...) and `userdata` were **not** dumped and won't be published.
 
-The images are **not** in this repo (proprietary LG/Qualcomm code). Availability: _TBD (Internet Archive link)_.
+The images are **not** in this repo (proprietary LG/Qualcomm code). Download (zip, 2.4 GB, SHA-1 `6ddb67350fbf93157021d8f49a4d63848aa7760a`): **[Internet Archive](https://archive.org/details/lg_lucy_msm8998_LGM-G600L_V00a_firmware)**
 
 ## Repository layout
 
