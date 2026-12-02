@@ -122,3 +122,7 @@ The images are **not** in this repo (proprietary LG/Qualcomm code). Download (zi
 | `scripts/sanitize.sh` | Redacts serials, MACs, IMEI-like numbers and the build username from raw logs |
 
 Redaction placeholders: `<SERIAL-REDACTED>`, `<SOC-SERIAL-REDACTED>`, `<MAC-REDACTED>`, `<BUILD-USER>`, `<ANDROID-ID-REDACTED>`, `<REDACTED>`.
+
+---
+
+<sub>Note: I used Claude (AI) to help with the audit, analysis and write-up. Everything is backed by the logs in this repo.</sub>
