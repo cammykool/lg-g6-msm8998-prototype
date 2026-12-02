@@ -16,6 +16,25 @@ Qualcomm's stock `msm8998-mtp`.** Not a V30 (`joan`) mule, and not a bare Qualco
 | Real MSM8998? | `soc_id 292`, `machine MSM8998`, `revision 2.1`, CPU parts `0x800`/`0x801` (Kryo 280), kernel `msm-4.4` (retail G6/MSM8996 uses 3.18) | Yes, genuine 835 silicon |
 | MTP reference board? | DT model `Qualcomm Technologies, Inc. MSM8998 v2 MTP`, compatible `qcom,msm8998-mtp`, `hw_platform MTP`, board-id `0x0408` | DT inherited from Qualcomm's MTP, but the hardware is LG's: LG panel, ESS ES9218 DAC driver with LG GPIOs, LG cable detect, `lge.rev=rev_01`, camera HAL logs "Apply HDK, Rev0 Board Setting" |
 
+## Photos & screenshots
+
+<table>
+<tr>
+<td align="center"><img src="images/5_photo_front.jpg" width="220"><br><sub>Front, with the userdebug watermark</sub></td>
+<td align="center"><img src="images/7_photo_back.jpg" width="220"><br><sub>Back</sub></td>
+<td align="center"><img src="images/4_cpuz_snapdragon835.png" width="180"><br><sub>CPU-Z: Snapdragon 835 / MSM8998</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="images/3_software_info.png" width="180"><br><sub>Software info: userdebug, test-keys</sub></td>
+<td align="center"><img src="images/2_qualcomm_test_apps.png" width="180"><br><sub>Qualcomm test apps on the home screen</sub></td>
+<td align="center"><img src="images/1_home_userdebug_watermark.png" width="180"><br><sub>LG userdebug watermark</sub></td>
+</tr>
+</table>
+
+<p align="center"><img src="images/6_photo_not_for_sale.jpg" width="600"><br><sub>"not for sale" etched on the frame (unit code covered)</sub></p>
+
+Unit-specific codes and serial digits are covered, and all photo metadata (including GPS) is removed.
+
 ## Hardware fingerprint
 
 | Component | Value |
@@ -94,6 +113,7 @@ The images are **not** in this repo (proprietary LG/Qualcomm code). Download (zi
 | Path | Contents |
 |---|---|
 | `logs/` | `getprop`, `/proc/cpuinfo`, `/proc/meminfo`, `dmesg`, partition table and mounts, `pm list packages -f`, device tree / `soc0` info, kernel version. All redacted |
+| `images/` | Photos and screenshots of the unit (redacted, metadata stripped) |
 | `partition_hashes.sha1` | SHA-1 of each dumped image |
 | `scripts/dump_partitions.sh` | The read-only dumper (needs `adb root`) |
 | `extracted/` | Boot image offsets, decompiled device trees, kernel config, ramdisk init/fstab files and the `/system` file list. See [`extracted/README.md`](extracted/README.md) |
