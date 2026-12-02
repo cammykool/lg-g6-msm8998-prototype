@@ -4,6 +4,8 @@ Read-only ADB audit, 2026-12-01. No writes, remounts or flashing were performed 
 Identifiers (device serial, SoC serial, Wi-Fi/BT MACs, build-engineer username) are redacted.
 No IMEI/MEID was exposed by the device over ADB.
 
+**Discussion:** [XDA thread](https://xdaforums.com/t/prototype-lg-g6-running-a-snapdragon-835-engineering-unit-firmware-dumped.4810937/) · **Firmware:** [Internet Archive](https://archive.org/details/lg_lucy_msm8998_LGM-G600L_V00a_firmware)
+
 ## Verdict
 
 **An LG G6-program board (codename `lucy`, not retail `lucye`) on real MSM8998 v2.1 silicon,
